@@ -2,7 +2,7 @@ node_modules/
 .next/
 .env.local
 .cache/
-data/
+/data/
 *.log
 .DS_Store
 tsconfig.tsbuildinfo
