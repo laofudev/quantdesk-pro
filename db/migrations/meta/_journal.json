@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1796040335290,
+      "tag": "0000_funny_viper",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1796054563541,
+      "tag": "0001_market_research",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1796200000000,
+      "tag": "0002_b0_parity",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1796250000000,
+      "tag": "0003_tushare_first",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1796400000000,
+      "tag": "0004_b0_auction_mcap",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1796500000000,
+      "tag": "0005_b0_turnover",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1796600000000,
+      "tag": "0006_c_contrast_sector_list",
+      "breakpoints": true
+    }
+  ]
+}

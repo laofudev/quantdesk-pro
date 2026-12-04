@@ -1,0 +1,135 @@
+{
+  "path": "D",
+  "title": "B0 正式链路九档权重分（改用 C 排序前）",
+  "asOf": "2026-12-03",
+  "source": "repo-definition",
+  "sourceNote": "这份备份是仓库里的 D 定义（DEFAULT_CONFIGS.b0 + 九档 REGIME_WEIGHTS + 排序相关开关的关态），不是从生产库导出的当前保存值。读不到生产库；线上若另有保存配置，还原前需对照。未写 config_history，未改生产。",
+  "researchNote": {
+    "frozenConfigTag": "1.3.7",
+    "researchPositionMode": "skip_reduce",
+    "researchTopK": 8,
+    "codeDefaultPositionMode": "skip_both",
+    "positionModeDifference": "研究口径 D 用 skip_reduce；仓库默认与线上代码缺省是 skip_both（收缩和避险都不开仓）。本次只切换排序，不改仓位模式、熔断或 topK。"
+  },
+  "ranking": {
+    "method": "nine_regime_agent_weights",
+    "description": "按内部环境名查九档权重，合成 Ethan/Lucas/Edwin/Sophia/Mia 最终分，再经流动性惩罚（默认按 T-1 全日成交额）。",
+    "alphaxSynth": false,
+    "alphaxSectorBonus": false,
+    "smallAmountByAuction": false
+  },
+  "config": {
+    "id": "b0",
+    "version": "1.4.0",
+    "topK": 8,
+    "minAuctionAmount": 5000000,
+    "minTurnover": 0.005,
+    "minVolRatio": 1,
+    "minPrice": 2,
+    "maxPrice": 100,
+    "excludeST": true,
+    "excludeBSE": true,
+    "nearHighVeto": true,
+    "priceBandEnabled": false,
+    "openBandEnabled": true,
+    "maxOpenPct": 9.5,
+    "minOpenPct": -5,
+    "enforceIndustryCap": false,
+    "minScoreQuantile": 0,
+    "coldStartPrior": false,
+    "capital": 1000000,
+    "madClip": false,
+    "neutralizeIndustry": false,
+    "positionMode": "skip_both",
+    "alphaxSynth": false,
+    "alphaxSectorBonus": false,
+    "smallAmountByAuction": false,
+    "cost": {
+      "commission": 0.00025,
+      "minFee": 5,
+      "stampSell": 0.0005,
+      "transfer": 1e-05,
+      "capacityRatio": 0.05,
+      "slippageTiers": [
+        {
+          "maxAmount": 10000000,
+          "rate": 0.003
+        },
+        {
+          "maxAmount": 50000000,
+          "rate": 0.0015
+        },
+        {
+          "maxAmount": 9007199254740991,
+          "rate": 0.0008
+        }
+      ]
+    }
+  },
+  "regimeWeights": {
+    "大涨": {
+      "ethan": 0.2,
+      "lucas": 0.15,
+      "edwin": 0.2,
+      "sophia": 0.3,
+      "mia": 0.15
+    },
+    "上涨": {
+      "ethan": 0.22,
+      "lucas": 0.18,
+      "edwin": 0.2,
+      "sophia": 0.25,
+      "mia": 0.15
+    },
+    "震荡偏强": {
+      "ethan": 0.25,
+      "lucas": 0.1,
+      "edwin": 0.2,
+      "sophia": 0.3,
+      "mia": 0.15
+    },
+    "震荡均衡": {
+      "ethan": 0.25,
+      "lucas": 0.1,
+      "edwin": 0.2,
+      "sophia": 0.3,
+      "mia": 0.15
+    },
+    "震荡偏弱": {
+      "ethan": 0.2,
+      "lucas": 0.15,
+      "edwin": 0.2,
+      "sophia": 0.3,
+      "mia": 0.15
+    },
+    "下跌": {
+      "ethan": 0.2,
+      "lucas": 0.1,
+      "edwin": 0.25,
+      "sophia": 0.35,
+      "mia": 0.1
+    },
+    "大跌": {
+      "ethan": 0.15,
+      "lucas": 0.1,
+      "edwin": 0.25,
+      "sophia": 0.4,
+      "mia": 0.1
+    },
+    "超卖反弹": {
+      "ethan": 0.3,
+      "lucas": 0.15,
+      "edwin": 0.2,
+      "sophia": 0.2,
+      "mia": 0.15
+    },
+    "均衡": {
+      "ethan": 0.2,
+      "lucas": 0.2,
+      "edwin": 0.2,
+      "sophia": 0.2,
+      "mia": 0.2
+    }
+  },
+  "restoreHint": "要还原 D 排序：正式链路不要钉 C（恢复 useAlphaxSynth 对 official 的旧门闩），并保证 alphaxSynth/alphaxSectorBonus/smallAmountByAuction 为关；仓位模式按需设 skip_both 或研究用的 skip_reduce。不要删 contrast_runs / contrast_picks。"
+}

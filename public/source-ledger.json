@@ -1,0 +1,55 @@
+{
+  "generatedAt": "2026-12-03 13:12 北京时间",
+  "note": "这张表登记系统库和旁边补进来的文件各存了什么。只看覆盖，不改 09:26 正式选股。",
+  "rows": [
+    {
+      "source": "Tushare",
+      "stored": "日线，库表 daily_bars。抽查最早一天和最晚一天都是 tushare。",
+      "range": "2025-11-19 到 2026-12-01",
+      "decisionMorning": "这是已入库的历史日线。线上动量用的是 60 日收盘涨幅，不是开盘涨幅六档。",
+      "usedBy": "今日选股"
+    },
+    {
+      "source": "Tushare",
+      "stored": "估值和换手，库表 daily_basics。抽查最早一天和最晚一天都是 tushare。",
+      "range": "2025-11-19 到 2026-12-02",
+      "decisionMorning": "Ethan 那条写明：决策早上用 T-1 的换手。",
+      "usedBy": "今日选股的估值和换手；因子研究里的 Ethan 质量维还没跑"
+    },
+    {
+      "source": "Tushare 和扶摇",
+      "stored": "竞价快照，库表 auction_snapshots。2025-11-19 抽查是 Tushare final；2026-12-02 同时有扶摇和 Tushare；2026-12-03 抽查是扶摇。",
+      "range": "2025-11-19 到 2026-12-03",
+      "decisionMorning": "开盘竞价在 09:25 能拿到。",
+      "usedBy": "今日选股"
+    },
+    {
+      "source": "Tushare",
+      "stored": "涨停事件，库表 limit_events。",
+      "range": "2026-11-04 到 2026-12-02，共 21 个交易日",
+      "decisionMorning": "未在这张表里核对决策早上用当天还是 T-1。",
+      "usedBy": "库里有这张表，接入关系这次没有改"
+    },
+    {
+      "source": "Tushare",
+      "stored": "财务，库表 finance，按公告日。",
+      "range": "公告日 1992-04-29 到 2026-10-31",
+      "decisionMorning": "未在这张表里核对决策早上能不能用最新公告。",
+      "usedBy": "库里有财务记录，接入关系这次没有改"
+    },
+    {
+      "source": "旁边补的文件，不在系统库里",
+      "stored": "按日换手和流通股本，dataset:factor_queue.daily_basic，464 个交易日。",
+      "range": "2025-01-02 到 2026-12-02",
+      "decisionMorning": "决策早上用 T-1 的换手。文件按交易日本身存。",
+      "usedBy": "因子研究，Ethan 质量维。数据已补齐，规则没写死，未跑"
+    },
+    {
+      "source": "旁边补的文件，不在系统库里",
+      "stored": "按日 ST，dataset:factor_queue.stock_st，464 个交易日。",
+      "range": "2025-01-02 到 2026-12-02",
+      "decisionMorning": "文件按交易日本身存。ST 怎么扣，文档找不到。",
+      "usedBy": "因子研究，Ethan 质量维。未跑"
+    }
+  ]
+}

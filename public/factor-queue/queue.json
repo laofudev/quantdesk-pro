@@ -1,0 +1,116 @@
+{
+  "location": "dataset:factor_queue",
+  "mode": "research-only",
+  "official_chain": "unchanged",
+  "restart_service": false,
+  "updated": "2026-12-03",
+  "pass_rule": "C 和 D 的上半年、下半年四格都比基准好，才算过。不按单格收益排序，不看完结果再改规则。",
+  "baseline": {
+    "window": "2026-01-05 到 2026-12-01",
+    "trade": "T 日开盘买、T+1 收盘卖，扣 0.2%",
+    "C": {
+      "h1": "+56.37%",
+      "h2": "−45.63%",
+      "year": "−14.98%"
+    },
+    "D": {
+      "h1": "−6.96%",
+      "h2": "−43.79%",
+      "year": "−47.70%"
+    }
+  },
+  "items": [
+    {
+      "id": "01",
+      "name": "量比口径",
+      "status": "跑完",
+      "rule_locked": true,
+      "rule_locked_label": "是",
+      "data_source": "12-02 同日对照 20 只，见 items/01-vol-ratio/volume-ratio-20-compare.csv。这 20 只的竞价额两边完全一致。",
+      "available_at_decision": "B0 量比在 09:25 能拿到。平台怎么算量比，文档找不到。",
+      "ran": true,
+      "ran_label": "已用 20 只核对",
+      "runs_allowed": 1,
+      "runs_done": 1,
+      "C": {
+        "h1": "—",
+        "h2": "—"
+      },
+      "D": {
+        "h1": "—",
+        "h2": "—"
+      },
+      "verdict": "对不上固定倍数",
+      "note": "B0 存量比 / 平台量比：中位 1.58，范围 0.77 到 4.54，20 只里只有 4 只落在正负 10% 内。再除以 2.4 更差，只有 2/20。不是一个固定倍数。不改 2.4 系数，不跑收益四格。"
+    },
+    {
+      "id": "02",
+      "name": "竞价溢价",
+      "status": "跑完",
+      "rule_locked": true,
+      "rule_locked_label": "是",
+      "data_source": "12-02 开发者文档五档：≥2%→1.4，≥0.8%→1.2，≥0.3%→1.05，≥−0.5%→0.95，更低→0.75。催化权重 0.2。候选池有 auction_gap。",
+      "available_at_decision": "竞价是单一成交价时，溢价等于开盘涨幅，09:25 能拿到。",
+      "ran": false,
+      "ran_label": "已核对",
+      "runs_allowed": 1,
+      "runs_done": 0,
+      "C": {
+        "h1": "—",
+        "h2": "—"
+      },
+      "D": {
+        "h1": "—",
+        "h2": "—"
+      },
+      "verdict": "基准已在用",
+      "note": "REVISION 3bbf14d：线上 t0VwapMultiplier 五档与文档一致；scoreT0 已把 vwapScore * 0.2 计入 catalyst；strategy.ts 的 decide 排名路径调用 scoreT0 并传入 vwapPremiumPct；official 与 alphax 两条分都含该 t0。基准已在用，单独再测不会改变名单。未做收益对比，四格仍为 —。"
+    },
+    {
+      "id": "hold-ethan",
+      "name": "Ethan 质量维",
+      "status": "数据已补齐",
+      "rule_locked": false,
+      "rule_locked_label": "未入队",
+      "data_source": "按日换手和流通股本：dataset:factor_queue.daily_basic。按日 ST：dataset:factor_queue.stock_st。两边各 464 个交易日，2025-01-02 到 2026-12-02。",
+      "available_at_decision": "决策早上用 T-1 的换手。文件按交易日本身存。",
+      "ran": false,
+      "ran_label": "未跑",
+      "runs_allowed": 0,
+      "runs_done": 0,
+      "C": {
+        "h1": "—",
+        "h2": "—"
+      },
+      "D": {
+        "h1": "—",
+        "h2": "—"
+      },
+      "verdict": "未跑",
+      "note": "数据已补齐，未跑。两档怎么合成、ST 怎么扣、成交额用竞价额还是 T-1 全日额，文档找不到，规则没写死，不入队，不跑收益四格。"
+    },
+    {
+      "id": "03",
+      "name": "开盘涨幅六档",
+      "status": "已核对",
+      "rule_locked": false,
+      "rule_locked_label": "交界找不到",
+      "data_source": "12-02 开发者文档 §6.7：4% 到 7% 得 50，7% 到 9% 得 35，2% 到 4% 得 20，0% 到 2% 得 15，-10% 到 0% 得 10，≥9% 得 10。",
+      "available_at_decision": "当天竞价涨幅，决策早上能拿到。",
+      "ran": false,
+      "ran_label": "已核对线上代码",
+      "runs_allowed": 0,
+      "runs_done": 0,
+      "C": {
+        "h1": "—",
+        "h2": "—"
+      },
+      "D": {
+        "h1": "—",
+        "h2": "—"
+      },
+      "verdict": "线上不是这六档",
+      "note": "线上 3bbf14d 的 scoreMomentum 用的是 60 日收盘涨幅（不足 61 根时退回 20 日）。分档是 5% 到 30% 得 80，大于 30% 到 60% 得 65，0 到不到 5% 得 50，小于 0 得 35，其余 55。不是文档 §6.7 的开盘涨幅六档。0%、4%、7%、9% 落在两档交界上，文档没写算哪一档，交界标找不到。不跑收益四格。"
+    }
+  ]
+}

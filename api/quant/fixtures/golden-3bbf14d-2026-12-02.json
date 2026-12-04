@@ -1,0 +1,102 @@
+{
+ "D": [
+  {
+   "rank": 1,
+   "code": "601036.SH",
+   "score": 78.4,
+   "weight": 0.125
+  },
+  {
+   "rank": 2,
+   "code": "601048.SH",
+   "score": 78.02,
+   "weight": 0.125
+  },
+  {
+   "rank": 3,
+   "code": "001016.SZ",
+   "score": 76.68,
+   "weight": 0.125
+  },
+  {
+   "rank": 4,
+   "code": "001028.SZ",
+   "score": 75.81,
+   "weight": 0.125
+  },
+  {
+   "rank": 5,
+   "code": "601000.SH",
+   "score": 75.77,
+   "weight": 0.125
+  },
+  {
+   "rank": 6,
+   "code": "601018.SH",
+   "score": 75.63,
+   "weight": 0.125
+  },
+  {
+   "rank": 7,
+   "code": "001136.SZ",
+   "score": 75.31,
+   "weight": 0.125
+  },
+  {
+   "rank": 8,
+   "code": "301038.SZ",
+   "score": 75.11,
+   "weight": 0.125
+  }
+ ],
+ "C": [
+  {
+   "rank": 1,
+   "code": "001052.SZ",
+   "score": 38.32,
+   "weight": 0.125
+  },
+  {
+   "rank": 2,
+   "code": "301038.SZ",
+   "score": 37.91,
+   "weight": 0.125
+  },
+  {
+   "rank": 3,
+   "code": "301122.SZ",
+   "score": 37.1,
+   "weight": 0.125
+  },
+  {
+   "rank": 4,
+   "code": "001058.SZ",
+   "score": 36.96,
+   "weight": 0.125
+  },
+  {
+   "rank": 5,
+   "code": "601060.SH",
+   "score": 36.59,
+   "weight": 0.125
+  },
+  {
+   "rank": 6,
+   "code": "001142.SZ",
+   "score": 35.96,
+   "weight": 0.125
+  },
+  {
+   "rank": 7,
+   "code": "601000.SH",
+   "score": 35.76,
+   "weight": 0.125
+  },
+  {
+   "rank": 8,
+   "code": "601054.SH",
+   "score": 35.17,
+   "weight": 0.125
+  }
+ ]
+}

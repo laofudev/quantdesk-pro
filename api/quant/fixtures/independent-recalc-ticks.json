@@ -1,0 +1,50 @@
+{
+  "description": "Synthetic B0-style trade ticks for independent fee/NAV recalc. Not production data; no fabricated live P&L.",
+  "intervalHint": { "from": "2026-01-01", "to": "2026-12-02", "strategyFamily": "b0" },
+  "ticks": [
+    {
+      "date": "2026-01-05",
+      "code": "600000.SH",
+      "buyPx": 10,
+      "sellPx": 10.2,
+      "notional": 100000,
+      "buyRefAmount": 20000000,
+      "sellRefAmount": 25000000,
+      "sellRefSource": "export",
+      "weight": 0.5
+    },
+    {
+      "date": "2026-01-05",
+      "code": "000001.SZ",
+      "buyPx": 12,
+      "sellPx": 11.76,
+      "notional": 100000,
+      "buyRefAmount": 18000000,
+      "sellRefAmount": 22000000,
+      "sellRefSource": "export",
+      "weight": 0.5
+    },
+    {
+      "date": "2026-01-06",
+      "code": "600519.SH",
+      "buyPx": 1600,
+      "sellPx": 1616,
+      "notional": 200000,
+      "buyRefAmount": 50000000,
+      "sellRefAmount": 48000000,
+      "sellRefSource": "export",
+      "weight": 1
+    },
+    {
+      "date": "2026-01-07",
+      "code": "300750.SZ",
+      "buyPx": 200,
+      "sellPx": 190,
+      "notional": 150000,
+      "buyRefAmount": 30000000,
+      "sellRefAmount": 28000000,
+      "sellRefSource": "export",
+      "weight": 1
+    }
+  ]
+}
